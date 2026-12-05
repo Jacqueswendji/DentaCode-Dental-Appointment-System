@@ -1,11 +1,7 @@
-const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
-const controller = require('../controllers/dentistController');
-const router = express.Router();
-router.use(authMiddleware);
-router.get('/', controller.list);
-router.get('/:id', controller.get);
-router.post('/', controller.create);
-router.put('/:id', controller.update);
-router.delete('/:id', controller.remove);
-module.exports = router;
+const router=require('express').Router();
+const auth=require('../middleware/authMiddleware');
+const c=require('../controllers/dentistController');
+router.use(auth);
+router.get('/',c.list);router.get('/:id',c.get);router.post('/',c.create);
+router.put('/:id',c.update);router.delete('/:id',c.remove);
+module.exports=router;

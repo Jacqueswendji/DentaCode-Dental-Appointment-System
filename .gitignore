@@ -1,27 +1,30 @@
-﻿# Dependencies
 node_modules/
-
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
-!.env.*.example
+dist/
+.DS_Store
+coverage/
 
 # Logs
 *.log
-logs/
 
-# Build output
-dist/
+# Cypress generated files
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+# Additional environment templates
+!.env.*.example
+
+# Additional build and log directories
+logs/
 build/
-coverage/
 
 # Temporary files
 *.tmp
 *.temp
 
-# Editor and operating system files
+# Local editor and operating system files
 .vscode/
 .idea/
-.DS_Store
 Thumbs.db
