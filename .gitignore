@@ -13,3 +13,18 @@ coverage/
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/
+# Additional environment templates
+!.env.*.example
+
+# Additional build and log directories
+logs/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Local editor and operating system files
+.vscode/
+.idea/
+Thumbs.db
