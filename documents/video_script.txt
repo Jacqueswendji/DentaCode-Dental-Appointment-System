@@ -1,0 +1,1 @@
+0:00–0:45 team slides (insert real IDs and photos). 0:45–2:00 home, signup, signin, navigation. 2:00–3:00 users and profile. 3:00–4:00 patients. 4:00–5:00 dentists. 5:00–6:00 appointments. 6:00–7:30 MVC, JWT, React API and tests. 7:30–8:00 conclusion and signout. Demonstrate actual results only.

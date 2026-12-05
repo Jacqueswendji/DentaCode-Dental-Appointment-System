@@ -1,0 +1,75 @@
+name: DentaCode CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PORT: 5000
+      MONGO_URI: mongodb://127.0.0.1:27017/dentacode_ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+
+      - name: Run backend unit tests
+        run: node --test backend/tests/unit.test.js
+
+      - name: Install frontend dependencies
+        run: npm install --prefix frontend
+
+      - name: Build frontend
+        run: npm run build --prefix frontend
+
+      - name: Install Cypress dependencies
+        run: npm ci
+
+      - name: Start backend
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          npm start --prefix backend > backend.log 2>&1 &
+
+      - name: Wait for application
+        run: |
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:5000/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat backend.log
+          exit 1
+
+      - name: Run Cypress E2E tests
+        run: npm run e2e
+
+      - name: Upload Cypress evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-test-evidence
+          path: |
+            cypress/screenshots/
+            cypress/videos/
+            backend.log
